@@ -16,11 +16,31 @@ this will send a field where there are 3 pillars (one pillar per o). As these ar
 **TODO: IMPLEMENT**
 
 ## Field edge (App receives)
-**TODO: IMPLEMENT**
+We only need to receive two field edges and we should never run into more than that afterwards. Format:
+```
+" E $L $C "
+```
+Where:
+- E is a constant to denote the type of data being sent.
+- $L is the raw X or Y value that the edge is at 
+- $C us the direction that the edge is in. This should be a valuable of {b, l, t, r} for bottom, left, top or right
 
-## Hole (App receives)
-**TODO: IMPLEMENT**
+## Holes (App receives)
+There are two ways in which we can receive holes or hole measurements. We can receive Full Calclated holes, where two vertexes of the square are known. The other way we can consume a hole is simply the estimated position of the hole (should be robot position + vector to sensor that read it). From there we can handle the path generation.
 
-## Routines (App returns)
+### Known hole
+Send the app two coordinates, one for each corner of the square found. Data can be sent as: 
+```
+" H X1 Y1 X2 Y2 "
+``` 
+where X1, Y1, X2, and Y2 are all 0.3f floats.
+
+### Hole measurement
+Send the app a coordinate and a heading. The heading denotes the heading at which the bot was facing when it discovered the hole + an angle offset for which sensor read it. This does not need to be that strictly accurate as it will just be used to approximate a quicker way out of the current location without hitting more of the hole.
+```
+" h X Y Theta "
+```
+
+## Routines (App sends to bot)
 The application will send back instructions to the bot in the form of turn to angle and drive magnitude instructions.
 
