@@ -10,10 +10,16 @@ So sending a field would look like: F {pillar} {pillar} ...
 this will send a field where there are 3 pillars (one pillar per o). As these are pillars on the field we can ignore their headings which are all 0 in this case. The first pillar has a radius of 4.29, the second of 6.56, and the last of 3 (all meters).
 
 ### Code to accomplish this
-[Graph.c](https://github.com/ckugel/Waste-Cleanup/blob/master/EmbeddedApp/Waste_Management/Graph.c) has a function called **send_pillars_through_putty(Pillar\* pillars, uint8_t size)** which esentially sends a field. I starts and ends the send with F to denote a field.
+[Graph.c](https://github.com/ckugel/Waste-Cleanup/blob/master/EmbeddedApp/Waste_Management/Graph.c) has a function called **send_pillars_through_putty(Pillar\* pillars, uint8_t size)** which esentially sends a field. It starts and ends the send with F to denote a field.
 
 ## Bot position (App receives)
-**TODO: IMPLEMENT**
+The bot position should be received by the app and that will inform path planning decisions. This should be updated as frequently as possible. 
+
+Data format:
+```
+b o X Y Radius Theta
+```
+The nice part about this is that you can use the send_pillar_overy putty function and just give it the bot position
 
 ## Field edge (App receives)
 We only need to receive two field edges and we should never run into more than that afterwards. Format:
@@ -42,5 +48,10 @@ Send the app a coordinate and a heading. The heading denotes the heading at whic
 ```
 
 ## Routines (App sends to bot)
-The application will send back instructions to the bot in the form of turn to angle and drive magnitude instructions.
+The application will send back instructions to the bot in the form of turn to angle and drive magnitude instructions. In order for this to occur y'all should send a character over putty telling us you are ready for a new set of instructions. predating this ready signal the bot position, and any new field estimates should be sent. 
+
+### Receive format
+```
+" Rp Quantity Type pp Quantity type pp ... pR "
+```
 
